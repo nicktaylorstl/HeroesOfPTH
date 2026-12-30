@@ -2,59 +2,73 @@
 
 <img class="side" src="party/images/Scribbles.png" alt="Scribbleface">
 
-*he/him Goblin (Unbreakable Goblin) Wizard 4*
+*he/him Goblin (Unbreakable Goblin) Wizard 6*
 
 Background: Academy Dropout · Follows Grandmother Spider · Age 7 · Languages: Draconic, Thassilonian, Varisian, Sakvroth
 
-### **Current Gold:** 116 gp
+### **Current Gold:** 82 gp
 
 ## Stats
 
 | STR | DEX | CON | INT | WIS | CHA |
 |-----|-----|-----|-----|-----|-----|
-| +0 (10) | +1 (12) | +1 (12) | +4 (18) | +1 (12) | +2 (14) |
+| +0 (10) | +2 (14) | +2 (14) | +4 (19) | +1 (12) | +3 (16) |
 
-**Max HP** 38 · **AC** 17 · **Perception** +7 (Trained)
+**Max HP** 60 · **AC** 20 · **Perception** +9 (Trained)
 
-**Fortitude** +7 (Trained) · **Reflex** +7 (Trained) · **Will** +9 (Expert)
+**Fortitude** +10 (Trained) · **Reflex** +12 (Expert) · **Will** +11 (Expert)
 
 ## Skills
 
 | Skill | Proficiency | Bonus |
 |-------|-------------|-------|
-| Academia Lore | Trained | +10 |
-| Arcana | Trained | +10 |
-| Athletics | Trained | +6 |
-| Deception | Trained | +8 |
-| Diplomacy | Trained | +8 |
-| Occultism | Trained | +10 |
-| Performance | Expert | +10 |
-| Society | Trained | +10 |
-| Theatre Lore Lore | Trained | +10 |
+| Academia Lore | Trained | +12 |
+| Arcana | Expert | +14 |
+| Athletics | Trained | +8 |
+| Deception | Trained | +11 |
+| Diplomacy | Trained | +11 |
+| Occultism | Trained | +12 |
+| Performance | Expert | +13 |
+| Society | Trained | +12 |
+| Thassilonian Lore | Trained | +12 |
+| Theatre Lore | Trained | +12 |
 
 ## Weapons
 
 - **Club** — 1d6 bludgeoning *(thrown-10)*
+- **Dagger** — 1d4 piercing *(agile, finesse, thrown-10, versatile-s)*
+- **Horsechopper** — 1d8 slashing *(goblin, reach, trip, versatile-p)*
 
 ## Spells
 
 ### Arcane Prepared Spells *(Arcane)*
 
-- **Cantrips:** Detect Magic, Electric Arc, Frostbite, Glass Shield, Guidance, Light, Stabilize, Tangle Vine, Telekinetic Hand, Telekinetic Projectile
-- **Rank 1:** Briny Bolt, Command, Endure, Grease, Runic Weapon, Sleep, Summon Animal, Sure Strike, Thunderstrike
-- **Rank 2:** Acid Grip, Boneshaker, Dispel Magic, Entangling Flora
+- **Cantrips:** Detect Magic, Electric Arc, Frostbite, Glass Shield, Light, New Cantrip, Stabilize, Tangle Vine, Telekinetic Hand, Telekinetic Projectile
+- **Rank 1:** Command, Grease, Runic Weapon, Sleep, Thunderstrike
+- **Rank 2:** Dispel Magic, Entangling Flora, Loose Time's Arrow, New 2nd Rank Spell
+- **Rank 3:** Far Reach, Fireball, Shared Invisibility
+
+### Arcane Focus Spells *(Arcane, focus)*
+
+- **Rank 1:** Hand of the Apprentice
+
+### Arcane Innate Spells *(Arcane)*
+
+- **Cantrips:** Guidance
+- **Rank 1:** Briny Bolt
+- **Rank 2:** Enlarge
 
 ## Feats & Features
 
-- **Class feats:** Widen Spell, Cantrip Expansion, Reach Spell, Spell Protection Array
-- **Ancestry feats:** Goblin Scuttle
+- **Class feats:** Widen Spell, Cantrip Expansion, Reach Spell, Runescarred Dedication, Spell Runes, Spell Runes
+- **Ancestry feats:** Goblin Scuttle, Burn It!
 - **Skill feats:** Fascinating Performance, Virtuosic Performer, Kreighton's Cognitive Crossover
 - **General feats:** Toughness
-- **Features:** Arcane Bond, Arcane School, Arcane Thesis, Experimental Spellshaping, School of Unified Magical Theory, Wizard Spellcasting
+- **Features:** Arcane Bond, Arcane School, Arcane Thesis, Experimental Spellshaping, Reflex Expertise, School of Unified Magical Theory, Wizard Spellcasting
 
 ## Inventory
 
-Persona Mask · Disguise Kit (Elite) · One-Hour Flower · Flayleaf · Scroll of Heal (Rank 1)
+Studded Leather Armor · Persona Mask · Disguise Kit (Elite) · Ventriloquist's Ring · Primeval Mistletoe · Ring of Wizardry (Type I) · One-Hour Flower · Flayleaf · Wand of Fear (Rank 1) · Wind Ocarina · Mesmerizing Opal · Sneaky Key · Scroll of Ventriloquism (Rank 1) · Scroll of Dream Message (Rank 3) · Scroll of Cleanse Affliction (Rank 2) · Stone Sculpture of the Sandpoint Devil
 
 ---
 

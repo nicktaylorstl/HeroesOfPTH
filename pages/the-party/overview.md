@@ -23,8 +23,8 @@ Dwarf gunslinger, 130 years old, seen it all. *(your player — add notes here)*
 
 *Shared gear from the Foundry party sheet — regenerated with the character sheets, so don't edit this section.*
 
-**Gear:** Holy Water ×6 · Dagger · Leather Armor · Religious Symbol (Bone) · Nualia’s Remains · Healing Potion (Lesser) ×4 · Antiplague (Lesser) ×4 · Salve of Antiparalysis ×2
+**Gear:** Holy Water ×6 · Longsword · Spear · Dogslicer · Religious Symbol (Bone) · Raiment · Collection of Books, Scrolls, and Tablets · Codex of Unimpeded Sight · Antiplague (Lesser) ×4 · Salve of Antiparalysis ×2 · Fruitcakes ×6 · Rancid Meat ×3 · Stinky-ass Cheese ×2 · Devil's Breath Incense ×3 · Emerald Grasshopper · Scroll of Clairaudience (Rank 3) · Scroll of Translate (Rank 2) · Scroll of Mind Reading (Rank 3) · Scroll of See the Unseen (Rank 2) · Arrows ×20
 
-**Valuables:** Silver Bowl (5 gp) · Garnet Bead ×3 (10 gp each) · Garnet Bead ×2 (5 gp each) · Garnet Bead (2 gp) — worth 47 gp total
+**Party coin:** 226.7 gp
 
 <!-- PARTY STASH END -->
