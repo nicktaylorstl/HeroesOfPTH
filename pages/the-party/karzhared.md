@@ -1,52 +1,54 @@
-# Kar'zhared
+# Kar'Zhared
 
-<img class="side" src="party/images/KharZhared.jpg" alt="Kar'zhared">
+<img class="side" src="party/images/KharZhared.jpg" alt="Kar'Zhared">
 
-*male Human (Dromaar) Cleric 4*
+*male Human (Dromaar) Cleric 6*
 
-Background: Raised by Belief · Follows Iomedae · Age 23 · Languages: Orcish
+Background: Raised by Belief · Follows Iomedae · Age 23 · Languages: Orcish, Thassilonian
 
-### **Current Gold:** 91.51 gp
-
----
+### **Current Gold:** 2.91 gp
 
 ## Stats
 
 | STR | DEX | CON | INT | WIS | CHA |
 |-----|-----|-----|-----|-----|-----|
-| +3 (16) | +2 (14) | +2 (14) | +0 (10) | +2 (14) | +0 (10) |
+| +4 (18) | +2 (14) | +3 (16) | +1 (12) | +3 (16) | +0 (10) |
 
-**Max HP** 48 · **AC** 21 · **Perception** +8 (Trained)
+**Max HP** 74 · **AC** 23 · **Perception** +13 (Expert)
 
-**Fortitude** +8 (Trained) · **Reflex** +8 (Trained) · **Will** +10 (Expert)
+**Fortitude** +13 (Expert) · **Reflex** +10 (Trained) · **Will** +13 (Expert)
 
 ## Skills
 
 | Skill | Proficiency | Bonus |
 |-------|-------------|-------|
-| Acrobatics | Trained | +8 |
-| Athletics | Trained | +9 |
-| Intimidation | Trained | +6 |
-| Iomedae Lore | Trained | +6 |
-| Medicine | Expert | +10 |
-| Nature | Trained | +8 |
-| Orc Lore | Trained | +6 |
-| Survival | Trained | +8 |
+| Acrobatics | Trained | +10 |
+| Athletics | Trained | +12 |
+| Diplomacy | Trained | +8 |
+| Intimidation | Trained | +8 |
+| Iomedae Lore | Trained | +9 |
+| Medicine | Expert | +13 |
+| Nature | Trained | +11 |
+| Orc Lore | Trained | +9 |
+| Performance | Trained | +8 |
+| Religion | Expert | +13 |
+| Survival | Trained | +11 |
 
 ## Weapons
 
-- **Longsword** — 1d8 slashing *(versatile-p)*
 - **Orc Knuckle Dagger** — 1d6 piercing *(agile, disarm, orc)*
-- **Hand Crossbow** — 1d6 piercing
-- **Longsword** — 1d8 slashing *(versatile-p)*
+- **Longsword** — 2d8 slashing *(versatile-p)*
+- **Staff of Healing** — 1d4 bludgeoning *(magical, staff, two-hand-d8)*
+- **Shortsword** — 1d6 piercing *(agile, finesse, versatile-s)*
 
 ## Spells
 
 ### Divine Prepared Spells *(Divine)*
 
-- **Cantrips:** Divine Lance, Guidance, Haunting Hymn, Light, Stabilize
-- **Rank 1:** Curse of Recoil, Malediction, Sanctuary
-- **Rank 2:** Blood Vendetta, Helpful Reload, Horrifying Blood Loss
+- **Cantrips:** Ancient Dust, Detect Magic, Divine Lance, Guidance, Haunting Hymn, Light, Stabilize, Vitality Lash
+- **Rank 1:** Air Bubble, Bless, Curse of Recoil, Fear, Malediction, Purifying Icicle, Sanctuary
+- **Rank 2:** Blood Vendetta, Boneshaker, Helpful Reload, Horrifying Blood Loss
+- **Rank 3:** Blindness, Focusing Hum, Heroism, Holy Light, Life Pact, Wall of Virtue
 
 ### Divine Focus Spells *(Divine, focus)*
 
@@ -56,17 +58,21 @@ Background: Raised by Belief · Follows Iomedae · Age 23 · Languages: Orcish
 
 - **Rank 1:** Heal
 
+### Arcane Innate Spells *(Arcane)*
+
+- **Cantrips:** Ray of Frost
+
 ## Feats & Features
 
-- **Class feats:** Deadly Simplicity, Emblazon Armament, Raise Symbol
-- **Ancestry feats:** Dragon Spit (Ray of Frost), Orc Lore
-- **Skill feats:** Additional Lore, Assurance (Religion), Risky Surgery, Continual Recovery
+- **Class feats:** Deadly Simplicity, Emblazon Armament, Raise Symbol, Restorative Strike
+- **Ancestry feats:** Dragon Spit (Ray of Frost), Orc Lore, Natural Skill (Diplomacy) (Performance)
+- **Skill feats:** Additional Lore, Assurance (Religion), Risky Surgery, Continual Recovery, Battle Medicine
 - **General feats:** Shield Block, Ancestral Paragon
-- **Features:** Cleric Spellcasting, Deity (Cleric) (Iomedae), Divine Font (Healing), Doctrine, First Doctrine, First Doctrine (Warpriest), Second Doctrine, Second Doctrine (Warpriest), Warpriest
+- **Features:** Cleric Spellcasting, Deity (Cleric) (Iomedae), Divine Font (Healing), Doctrine, First Doctrine, First Doctrine (Warpriest), Perception Expertise, Second Doctrine, Second Doctrine (Warpriest), Warpriest
 
 ## Inventory
 
-Hide Armor · Rope · Father's Warmask · Healer's Toolkit · Cultist Cowl · Healing Potion (Minor) ×2 · Scroll of Bless (Rank 1) · Elixir of Life (Minor) ×2 · Nectar of Purification · Darkvision Elixir (Lesser) ×2 · Oil of Potency ×2 · Scroll of Protection (Rank 1) · Scroll of Blazing Blade (Rank 2) · Scroll of Clawsong (Rank 2) · Shark Tooth Charm · Scroll of Heal (Rank 1) · Bolts ×28
+Hide Armor · Rope · Father's Warmask · Cultist Cowl · Consecrate Ritual Formula · Healer's Toolkit (Expanded) · Scroll of Bless (Rank 1) · Elixir of Life (Minor) ×2 · Nectar of Purification · Darkvision Elixir (Lesser) ×2 · Oil of Potency ×2 · Scroll of Protection (Rank 1) · Scroll of Blazing Blade (Rank 2) · Scroll of Clawsong (Rank 2) · Shark Tooth Charm · Healing Potion (Moderate) · Scroll of Heal (rank 2) ×3 · Scroll of Heal (Rank 3) ×5 · Bolts ×28
 
 ---
 

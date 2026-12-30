@@ -6,6 +6,9 @@
  * Reads  party/export/fvtt-Actor-*.json
  * Writes pages/the-party/<name>.md  (one page per PC)
  *
+ * The exports are also rewritten in place, keeping only the fields used below.
+ * Run this before committing them.
+ *
  * Rerun it after a level-up: re-export the actors from Foundry into
  * party/export/ and run the script again. Anything a player has written
  * below the PLAYER NOTES marker on a page is preserved.
@@ -24,11 +27,6 @@ const OUT_DIR = path.join(ROOT, "pages", "the-party");
 const NOTES_MARKER = "<!-- PLAYER NOTES — everything below this line survives sheet regeneration -->";
 const STASH_START = "<!-- PARTY STASH START — auto-generated from the Foundry party sheet; edits between these markers are overwritten -->";
 const STASH_END = "<!-- PARTY STASH END -->";
-
-// One-time correction: 75 gp per PC that the GM handed out but forgot to add
-// in Foundry before the 2026-09-17 exports. Set this back to 0 once a future
-// export includes it, or the gold will be counted twice.
-const GOLD_ADJUSTMENT = 75;
 
 const COIN_VALUES = { "Platinum Pieces": 10, "Gold Pieces": 1, "Silver Pieces": 0.1, "Copper Pieces": 0.01 };
 
@@ -63,6 +61,47 @@ function slugify(name) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 60);
+}
+
+/* ── trim an export to the fields the pages use ── */
+const pick = (obj, keys) => Object.fromEntries(keys.filter(k => obj?.[k] !== undefined).map(k => [k, obj[k]]));
+const ITEM_FIELDS = [
+  "acBonus", "boosts", "category", "damage", "defenses", "dexCap", "equipped", "flaws", "hp",
+  "keyAbility", "level", "location", "perception", "prepared", "price", "proficient", "quantity",
+  "runes", "savingThrows", "subfeatures", "tradition", "traits",
+];
+
+function publicItem(item) {
+  const sys = item.system;
+  const hidden = sys.identification?.status === "unidentified";
+  const system = pick(sys, hidden ? ["equipped", "quantity"] : ITEM_FIELDS);
+  if (system.traits) system.traits = pick(system.traits, ["value"]);
+  // feats that train skills say so in rules; keep just those
+  const rules = (sys.rules || [])
+    .filter(r => r.key === "ActiveEffectLike" && /^system\.skills\.\w+\.rank$/.test(r.path) && !r.predicate)
+    .map(r => pick(r, ["key", "mode", "path", "value"]));
+  const chosen = (sys.rules || []).filter(r => r.key === "ChoiceSet" && r.selection in SKILL_ABILITY)
+    .map(r => r.selection);
+  const trainsChoice = (sys.rules || []).some(r => /^system\.skills\.\{item\|/.test(r.path || ""));
+  if (trainsChoice) for (const s of chosen) {
+    rules.push({ key: "ActiveEffectLike", mode: "upgrade", path: `system.skills.${s}.rank`, value: 1 });
+  }
+  if (rules.length && !hidden) system.rules = [...(system.rules || []), ...rules];
+  const name = hidden ? sys.identification.unidentified?.name || "Unidentified item" : item.name;
+  return { _id: item._id, name, type: item.type, system };
+}
+
+function publicActor(actor) {
+  const sys = actor.system, d = sys.details || {};
+  const details = pick(d, ["level", "gender", "age", "deity", "languages", "description"]);
+  if (d.biography?.visibility?.appearance && d.biography.appearance) {
+    details.biography = { appearance: d.biography.appearance, visibility: { appearance: true } };
+  }
+  return {
+    name: actor.name, type: actor.type,
+    system: { ...pick(sys, ["build", "martial", "savingThrows", "skills"]), details },
+    items: actor.items.map(publicItem),
+  };
 }
 
 function abilityScores(actor) {
@@ -122,40 +161,44 @@ function buildPage(actor) {
     langs && `Languages: ${langs}`,
   ].filter(Boolean).join(" · ");
 
+  /* proficiency ranks: class, then upgrades from level-up features (Reflex Expertise, ...) */
+  const bestRank = (key, base) => Math.max(base ?? 0,
+    ...items.map(i => i.system.subfeatures?.proficiencies?.[key]?.rank ?? 0));
+
   /* hp / ac / perception */
   const toughness = items.some(i => i.type === "feat" && /^toughness$/i.test(i.name)) ? level : 0;
   const maxHP = (ancestry?.system.hp || 0) + level * ((cls?.system.hp || 0) + m.con) + toughness;
 
-  const armor = byType("armor")[0];
+  const armor = byType("armor").find(a => a.system.equipped?.inSlot);
   const armorCat = armor?.system.category || "unarmored";
   // some exports lack system.martial — fall back to class proficiencies, and
   // assume at least trained in armor the character is actually wearing
-  let armorRank = sys.martial?.[armorCat]?.rank
-    ?? cls?.system.defenses?.[armorCat] ?? 0;
+  let armorRank = bestRank(armorCat, sys.martial?.[armorCat]?.rank ?? cls?.system.defenses?.[armorCat]);
   if (armor && armorRank < 1) armorRank = 1;
   const ac = 10 + Math.min(m.dex, armor?.system.dexCap ?? 99)
            + (armor?.system.acBonus || 0) + (armor?.system.runes?.potency || 0)
            + profBonus(armorRank, level);
 
-  const perRank = cls?.system.perception ?? 1;
+  const perRank = bestRank("perception", cls?.system.perception ?? 1);
   const perception = profBonus(perRank, level) + m.wis;
 
   /* saves */
   const SAVE_ABILITY = { fortitude: "con", reflex: "dex", will: "wis" };
   const saves = Object.entries(SAVE_ABILITY).map(([save, ab]) => {
-    const rank = sys.savingThrows?.[save] ?? cls?.system.savingThrows?.[save] ?? 0;
+    const rank = bestRank(save, sys.savingThrows?.[save] ?? cls?.system.savingThrows?.[save]);
     return `**${cap(save)}** ${fmt(profBonus(rank, level) + m[ab])} (${RANKS[rank]})`;
   }).join(" · ");
 
   /* skills */
   const skillRows = [];
   for (const [skill, ab] of Object.entries(SKILL_ABILITY)) {
-    const rank = sys.skills?.[skill]?.rank ?? 0;
+    const rank = Math.max(sys.skills?.[skill]?.rank ?? 0, ...items.flatMap(i => i.system.rules || [])
+      .filter(r => r.path === `system.skills.${skill}.rank`).map(r => +r.value || 0));
     if (rank > 0) skillRows.push([cap(skill), rank, ab]);
   }
   for (const lore of byType("lore")) {
     const rank = lore.system.proficient?.value ?? 1;
-    skillRows.push([`${lore.name} Lore`, rank, "int"]);
+    skillRows.push([/ lore$/i.test(lore.name) ? lore.name : `${lore.name} Lore`, rank, "int"]);
   }
   skillRows.sort((a, b) => a[0].localeCompare(b[0]));
   const skillTable = skillRows.map(([name, rank, ab]) =>
@@ -206,11 +249,10 @@ function buildPage(actor) {
     if (list.length) featsSection += `- **${label}:** ${list.map(f => f.name).join(", ")}\n`;
   }
 
-  /* gold — coins summed in gp, plus the one-time adjustment */
+  /* gold — coins summed in gp */
   const goldRaw = byType("treasure")
     .filter(i => i.name in COIN_VALUES)
-    .reduce((sum, i) => sum + (i.system.quantity ?? 0) * COIN_VALUES[i.name], 0)
-    + GOLD_ADJUSTMENT;
+    .reduce((sum, i) => sum + (i.system.quantity ?? 0) * COIN_VALUES[i.name], 0);
   const gold = (Math.round(goldRaw * 100) / 100).toString();
 
   /* inventory (coins live in Current Gold, not here) */
@@ -234,7 +276,7 @@ function buildPage(actor) {
 ${portrait}
 *${headBits}*${subBits ? `\n\n${subBits}` : ""}
 ${appearance ? `\n> ${appearance}\n` : ""}
-**Current Gold:** ${gold} gp
+### **Current Gold:** ${gold} gp
 
 ## Stats
 
@@ -330,7 +372,9 @@ const files = fs.readdirSync(EXPORT_DIR).filter(f => f.endsWith(".json"));
 if (!files.length) { console.error(`No JSON exports found in ${EXPORT_DIR}`); process.exit(1); }
 
 for (const file of files) {
-  const actor = JSON.parse(fs.readFileSync(path.join(EXPORT_DIR, file), "utf8"));
+  const exportPath = path.join(EXPORT_DIR, file);
+  const actor = publicActor(JSON.parse(fs.readFileSync(exportPath, "utf8")));
+  fs.writeFileSync(exportPath, JSON.stringify(actor, null, 2) + "\n", "utf8");
   if (actor.type === "party") { updateOverviewStash(actor); continue; }
   if (actor.type !== "character") { console.log(`skip ${file} (not a PC)`); continue; }
   const slug = slugify(actor.name);
